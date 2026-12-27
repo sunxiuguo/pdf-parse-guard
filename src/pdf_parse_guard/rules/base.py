@@ -145,11 +145,13 @@ def build_default_registry() -> RuleRegistry:
     from .html_table import register_html_table_rules
     from .markdown_table import register_markdown_table_rules
     from .mineru_rules import register_mineru_rules
+    from .running_balance import register_running_balance_rule
 
     reg = RuleRegistry()
     register_common_rules(reg)
     register_markdown_table_rules(reg)
     register_html_table_rules(reg)
+    register_running_balance_rule(reg)
     register_docling_rules(reg)
     register_mineru_rules(reg)
     return reg

@@ -22,12 +22,13 @@ def _make_blank_pdf(path: Path) -> Path:
     return path
 
 
-def test_rules_json_outputs_31_items(capsys: pytest.CaptureFixture[str]) -> None:
+def test_rules_json_outputs_32_items(capsys: pytest.CaptureFixture[str]) -> None:
     rc = main(["rules", "--json"])
     assert rc == 0
     data = json.loads(capsys.readouterr().out)
     assert isinstance(data, list)
-    assert len(data) == 31
+    assert len(data) == 32
+    assert next(item for item in data if item["rule_id"] == "running_balance")["status"] == "candidate"
     assert {"rule_id", "scope", "default_severity", "engines", "description"} <= set(data[0].keys())
 
 

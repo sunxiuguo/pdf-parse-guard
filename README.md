@@ -12,7 +12,7 @@ Parsers often finish silently with all-clear flags (even `parse_score = 1.0 / EX
 
 Highlights:
 - **Adaptive closed-loop iteration on your own library**: Pair with any agent harness (DeepSeek Harness, Claude Code, Antigravity, Pi, etc.) for **non-repeating sampling, failing-page regression checks, and guided small-step parameter search** — plus cross-book sampling-priority updates and `extends`-based genre splitting/merging stored in an editable local TOML profile (also manually tunable);
-- **Continuously collected & generalized QA rules**: Ships with **31** general invariant rules distilled from real parsing failures; log new edge cases as candidate rules and consolidate them into reusable root-cause checks with positive/negative tests at a configurable threshold or on demand (governed by [PATCH_LEDGER.md](PATCH_LEDGER.md) with zero book/publisher hardcoding);
+- **Continuously collected & generalized QA rules**: Ships with **31** general invariant rules distilled from real parsing failures, plus an experimental opt-in running balance candidate; log new edge cases as candidate rules and consolidate them into reusable root-cause checks with positive/negative tests at a configurable threshold or on demand (governed by [PATCH_LEDGER.md](PATCH_LEDGER.md) with zero book/publisher hardcoding);
 - **Out-of-the-box quality with separated engine presets**: Strictly separate quality-first preset libraries for Docling and MinerU, automatic 4–6 page pre-run spot-checks with side-by-side HTML reports, and minimal image-crop fallback that replaces only confirmed broken blocks without touching healthy equations;
 - **Lightweight & agent-ready**: Install via `pip install pdf-parse-guard` or use the bundled Agent Skill (`skills/pdf-parse-guard/`, with localized progress updates), with structured `--json` outputs and standalone MathML HTML reports.
 
@@ -267,10 +267,12 @@ pdf-parse-guard sample path/to/book.pdf --max-pages 6 --export-pdf sample.pdf
 pdf-parse-guard check path/to/parsed.md --pdf sample.pdf --engine mineru --lang en --html report.html --open
 ```
 
+For explicitly mapped transaction HTML tables, see the [opt-in experimental running balance check](docs/running_balance.md). A missing finding is not statement validation.
+
 #### Full CLI Reference
 
 ```bash
-# List all 31 built-in QA rules
+# List all QA rules, including opt-in candidates
 pdf-parse-guard rules
 
 # Generate your own editable TOML profile
